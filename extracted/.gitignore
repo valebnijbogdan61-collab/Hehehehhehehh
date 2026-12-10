@@ -1,0 +1,8 @@
+*.iml
+.gradle/
+build/
+local.properties
+.idea/
+tools/__pycache__/
+tools/monster_prev.png
+Colliders.kt.txt
