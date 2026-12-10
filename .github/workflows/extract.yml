@@ -1,0 +1,41 @@
+
+name: Extract IDB Archive
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract archive and delete temporary files
+        run: |
+          set -e
+
+          ARCHIVE="IDB_15.0.1.zip"
+
+          if [ ! -f "$ARCHIVE" ]; then
+            echo "Archive not found: $ARCHIVE"
+            exit 1
+          fi
+
+          mkdir -p extracted
+          unzip -o "$ARCHIVE" -d extracted/
+
+          rm "$ARCHIVE"
+          rm ".github/workflows/extract.yml"
+
+      - name: Save changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Extract IDB archive and remove temporary files"
+          git push
+        
